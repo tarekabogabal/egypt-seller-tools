@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات البائع المصري — حاسبة رفض الاستلام ومولّد رسائل واتساب</title>
+<style>
+  body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#f7f4ef;color:#1a1a1a;margin:0;padding:16px}
+  main{max-width:720px;margin:auto}
+  h1{font-size:26px;margin:8px 0 4px}
+  p.sub{color:#555;margin:0 0 20px}
+  section{background:#fff;border:1px solid #e5dad5;border-radius:12px;padding:16px;margin-bottom:16px}
+  h2{font-size:19px;margin:0 0 12px}
+  label{display:block;font-size:14px;margin:10px 0 4px}
+  input,textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+  button{background:#1a1a1a;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer;margin-top:14px;width:100%}
+  .result{background:#f7f4ef;border-radius:8px;padding:12px;margin-top:14px;line-height:1.9;display:none}
+  .warn{color:#8b1e24;font-weight:bold}
+  a.wa{display:block;text-align:center;background:#128c4a;color:#fff;text-decoration:none;border-radius:8px;padding:12px;margin-top:10px;font-size:16px}
+</style>
+</head>
+<body>
+<main>
+  <h1>أدوات البائع المصري</h1>
+  <p class="sub">حاسبة رفض الاستلام ومولّد رسالة تأكيد واتساب — مجانًا، وكل الحساب بيتم على جهازك.</p>
+
+  <section>
+    <h2>حاسبة رفض الاستلام</h2>
+    <label>سعر بيع المنتج (جنيه)</label><input id="price" type="number" inputmode="decimal" value="850">
+    <label>تكلفة المنتج عليك (جنيه)</label><input id="cost" type="number" inputmode="decimal" value="400">
+    <label>مصاريف الشحن للطلب (جنيه)</label><input id="ship" type="number" inputmode="decimal" value="60">
+    <label>مصاريف المرتجع لو اترفض (جنيه)</label><input id="ret" type="number" inputmode="decimal" value="40">
+    <label>تكلفة التغليف (جنيه)</label><input id="pack" type="number" inputmode="decimal" value="10">
+    <label>تكلفة الإعلان لكل طلب (جنيه)</label><input id="ad" type="number" inputmode="decimal" value="50">
+    <label>نسبة رفض الاستلام عندك (%)</label><input id="rate" type="number" inputmode="decimal" value="25">
+    <label>الربح اللي عايزه من كل طلب (جنيه)</label><input id="target" type="number" inputmode="decimal" value="200">
+    <button onclick="calc()">احسب</button>
+    <div class="result" id="calcResult"></div>
+  </section>
+
+  <section>
+    <h2>مولّد رسالة تأكيد واتساب</h2>
+    <label>اسم البراند</label><input id="brand" type="text" placeholder="اسم البراند">
+    <label>اسم العميل</label><input id="customer" type="text" placeholder="اسم العميل">
+    <label>رقم موبايل العميل (مثال: 01012345678)</label><input id="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx">
+    <label>المنتج والمقاس واللون</label><input id="product" type="text" placeholder="هودي أسود، مقاس L">
+    <label>سعر المنتج (جنيه)</label><input id="pprice" type="number" inputmode="decimal">
+    <label>سعر الشحن (جنيه)</label><input id="pship" type="number" inputmode="decimal">
+    <label>العنوان</label><input id="address" type="text" placeholder="المحافظة، المدينة، الشارع، علامة مميزة">
+    <label>التوصيل المتوقع (أيام)</label><input id="days" type="number" inputmode="numeric" value="3">
+    <button onclick="gen()">اعمل الرسالة</button>
+    <div class="result" id="msgResult"></div>
+  </section>
+</main>
+<script>
+function num(id){return parseFloat(document.getElementById(id).value)||0}
+function calc(){
+  var price=num('price'),cost=num('cost'),ship=num('ship'),ret=num('ret'),
+      pack=num('pack'),ad=num('ad'),rate=num('rate')/100,target=num('target');
+  var box=document.getElementById('calcResult');box.style.display='block';
+  if(rate<0||rate>=1){box.innerHTML='<span class="warn">نسبة الرفض لازم تكون من 0 لأقل من 100%.</span>';return}
+  var refused=ship+ret+pack+ad;
+  var expected=(1-rate)*(price-cost-pack-ad)-rate*refused;
+  var minPrice=(target+rate*refused)/(1-rate)+cost+pack+ad;
+  var html='الطلب المرفوض الواحد بيكلفك: <b>'+refused.toFixed(2)+' جنيه</b><br>'
+    +'الربح المتوقع من كل طلب بسعرك الحالي: <b>'+expected.toFixed(2)+' جنيه</b><br>'
+    +'أقل سعر بيع يحقق ربح '+target.toFixed(2)+' جنيه بعد الرفض: <b>'+minPrice.toFixed(2)+' جنيه</b>';
+  if(expected<0)html+='<br><span class="warn">تنبيه: بسعرك الحالي ونسبة الرفض دي انت بتخسر من كل طلب.</span>';
+  box.innerHTML=html;
+}
+function gen(){
+  var brand=document.getElementById('brand').value.trim(),
+      customer=document.getElementById('customer').value.trim(),
+      phone=document.getElementById('phone').value.replace(/\D/g,''),
+      product=document.getElementById('product').value.trim(),
+      pprice=num('pprice'),pship=num('pship'),
+      address=document.getElementById('address').value.trim(),
+      days=document.getElementById('days').value.trim();
+  var total=pprice+pship;
+  var msg='أهلًا يا '+customer+'، معاك '+brand+' 👋\n'
+    +'وصلنا طلبك: '+product+' بسعر '+pprice+' جنيه، والشحن '+pship+' جنيه، والإجمالي عند الاستلام '+total+' جنيه.\n'
+    +'العنوان: '+address+'\n'
+    +'التوصيل المتوقع خلال '+days+' أيام، والمندوب هيكلمك قبل ما يوصل.\n'
+    +'رد بـ«تمام» عشان نشحن النهارده، أو قولنا لو عايز تعدّل أي حاجة.';
+  var box=document.getElementById('msgResult');box.style.display='block';
+  box.innerHTML='';
+  var pre=document.createElement('div');pre.style.whiteSpace='pre-wrap';pre.textContent=msg;box.appendChild(pre);
+  if(/^01[0125]\d{8}$/.test(phone)){
+    var a=document.createElement('a');a.className='wa';a.target='_blank';a.rel='noopener';
+    a.href='https://wa.me/2'+phone+'?text='+encodeURIComponent(msg);
+    a.textContent='ابعت الرسالة على واتساب';box.appendChild(a);
+  }else{
+    var w=document.createElement('div');w.className='warn';
+    w.textContent='رقم الموبايل مش مصري صحيح، راجعه عشان يظهر زر الإرسال.';box.appendChild(w);
+  }
+}
+</script>
+</body>
+</html>
