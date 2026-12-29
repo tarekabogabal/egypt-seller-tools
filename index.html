@@ -5,27 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أدوات البائع المصري — حاسبة رفض الاستلام ومولّد رسائل واتساب</title>
 <style>
-  body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#f7f4ef;color:#1a1a1a;margin:0;padding:16px}
-  main{max-width:720px;margin:auto}
-  h1{font-size:26px;margin:8px 0 4px}
-  p.sub{color:#555;margin:0 0 20px}
-  section{background:#fff;border:1px solid #e5dad5;border-radius:12px;padding:16px;margin-bottom:16px}
-  h2{font-size:19px;margin:0 0 12px}
-  label{display:block;font-size:14px;margin:10px 0 4px}
-  input,textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:16px}
-  button{background:#1a1a1a;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer;margin-top:14px;width:100%}
-  .result{background:#f7f4ef;border-radius:8px;padding:12px;margin-top:14px;line-height:1.9;display:none}
-  .warn{color:#8b1e24;font-weight:bold}
-  a.wa{display:block;text-align:center;background:#128c4a;color:#fff;text-decoration:none;border-radius:8px;padding:12px;margin-top:10px;font-size:16px}
+  :root{--ink:#1a1a1a;--paper:#f7f4ef;--red:#8b1e24;--olive:#5b6b3a;--line:#e5dad5}
+  *{box-sizing:border-box}
+  body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--paper);color:var(--ink);margin:0}
+  header{background:var(--ink);color:#fff;padding:28px 16px 22px;text-align:center}
+  header h1{margin:0;font-size:30px;letter-spacing:.5px}
+  header p{margin:8px auto 0;color:#d8d2cc;max-width:560px;line-height:1.8}
+  .diamonds{color:var(--red);letter-spacing:10px;font-size:12px;margin-top:14px}
+  main{max-width:760px;margin:auto;padding:18px 14px 30px}
+  section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(26,26,26,.05)}
+  h2{font-size:20px;margin:0 0 6px}
+  h2::before{content:"◆ ";color:var(--red);font-size:13px;vertical-align:middle}
+  .hint{color:#666;font-size:14px;margin:0 0 10px;line-height:1.7}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:14px;margin:10px 0 4px;color:#333}
+  input,select,textarea{width:100%;padding:11px;border:1px solid #cfc8c0;border-radius:10px;font-size:16px;background:#fff}
+  input:focus,select:focus{outline:2px solid var(--olive);border-color:var(--olive)}
+  button{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:13px 20px;font-size:16px;cursor:pointer;margin-top:16px;width:100%}
+  button:active{transform:scale(.99)}
+  .result{background:var(--paper);border:1px dashed #cfc8c0;border-radius:10px;padding:14px;margin-top:14px;line-height:2;display:none}
+  .warn{color:var(--red);font-weight:bold}
+  a.wa{display:block;text-align:center;background:#128c4a;color:#fff;text-decoration:none;border-radius:10px;padding:13px;margin-top:10px;font-size:16px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+  @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:22px}
+  .stat span{font-size:13px;color:#666}
+  .stat.bad b{color:var(--red)} .stat.good b{color:var(--olive)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+  th{background:var(--ink);color:#fff;padding:9px 6px;font-weight:600}
+  td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:center}
+  .del{background:none;color:var(--red);width:auto;margin:0;padding:2px 8px;font-size:15px}
+  footer{text-align:center;color:#777;font-size:13px;padding:0 16px 26px;line-height:1.9}
 </style>
 </head>
 <body>
-<main>
+<header>
   <h1>أدوات البائع المصري</h1>
-  <p class="sub">حاسبة رفض الاستلام ومولّد رسالة تأكيد واتساب — مجانًا، وكل الحساب بيتم على جهازك.</p>
+  <p>حاسبة رفض الاستلام، مولّد رسائل تأكيد واتساب، ومتابعة طلبات — مجانًا، وكل حاجة بتتحسب وتتخزن على جهازك بس.</p>
+  <div class="diamonds">◆◆◆◆◆</div>
+</header>
+<main>
 
   <section>
     <h2>حاسبة رفض الاستلام</h2>
+    <p class="hint">اعرف الطلب المرفوض بيكلفك كام، وسعّر صح قبل ما تشحن.</p>
+    <div class="grid">
     <label>سعر بيع المنتج (جنيه)</label><input id="price" type="number" inputmode="decimal" value="850">
     <label>تكلفة المنتج عليك (جنيه)</label><input id="cost" type="number" inputmode="decimal" value="400">
     <label>مصاريف الشحن للطلب (جنيه)</label><input id="ship" type="number" inputmode="decimal" value="60">
@@ -34,12 +60,15 @@
     <label>تكلفة الإعلان لكل طلب (جنيه)</label><input id="ad" type="number" inputmode="decimal" value="50">
     <label>نسبة رفض الاستلام عندك (%)</label><input id="rate" type="number" inputmode="decimal" value="25">
     <label>الربح اللي عايزه من كل طلب (جنيه)</label><input id="target" type="number" inputmode="decimal" value="200">
+    </div>
     <button onclick="calc()">احسب</button>
     <div class="result" id="calcResult"></div>
   </section>
 
   <section>
     <h2>مولّد رسالة تأكيد واتساب</h2>
+    <p class="hint">أكّد كل طلب قبل الشحن، ووضّح الإجمالي شامل الشحن عشان مفيش مفاجأة عند الباب.</p>
+    <div class="grid">
     <label>اسم البراند</label><input id="brand" type="text" placeholder="اسم البراند">
     <label>اسم العميل</label><input id="customer" type="text" placeholder="اسم العميل">
     <label>رقم موبايل العميل (مثال: 01012345678)</label><input id="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx">
@@ -48,10 +77,33 @@
     <label>سعر الشحن (جنيه)</label><input id="pship" type="number" inputmode="decimal">
     <label>العنوان</label><input id="address" type="text" placeholder="المحافظة، المدينة، الشارع، علامة مميزة">
     <label>التوصيل المتوقع (أيام)</label><input id="days" type="number" inputmode="numeric" value="3">
+    </div>
     <button onclick="gen()">اعمل الرسالة</button>
     <div class="result" id="msgResult"></div>
   </section>
+
+  <section>
+    <h2>متابعة الطلبات</h2>
+    <p class="hint">سجّل طلباتك هنا، وهتتحفظ على جهازك. نسبة الرفض بتتحسب لوحدها عشان تحطها في الحاسبة فوق.</p>
+    <div class="stats">
+      <div class="stat"><b id="stTotal">0</b><span>طلب</span></div>
+      <div class="stat good"><b id="stOk">0</b><span>استلم</span></div>
+      <div class="stat bad"><b id="stBad">0</b><span>رفض</span></div>
+      <div class="stat bad"><b id="stRate">—</b><span>نسبة الرفض</span></div>
+    </div>
+    <div class="grid">
+      <div><label>اسم العميل</label><input id="oName" type="text"></div>
+      <div><label>رقم الموبايل</label><input id="oPhone" type="tel" inputmode="tel"></div>
+      <div><label>المنتج والمقاس واللون</label><input id="oProduct" type="text"></div>
+      <div><label>الإجمالي شامل الشحن (جنيه)</label><input id="oTotal" type="number" inputmode="decimal"></div>
+      <div><label>حالة التأكيد</label><select id="oConfirm"><option>لسه</option><option>مؤكد</option><option>ملغي</option></select></div>
+      <div><label>النتيجة</label><select id="oResult"><option>لسه</option><option>استلم</option><option>رفض</option><option>استبدال</option></select></div>
+    </div>
+    <button onclick="addOrder()">ضيف الطلب</button>
+    <div id="ordersWrap"></div>
+  </section>
 </main>
+<footer>أدوات مجانية للبائع المصري — البيانات بتتخزن على جهازك بس ومبتتبعتش لأي حد.</footer>
 <script>
 function num(id){return parseFloat(document.getElementById(id).value)||0}
 function calc(){
@@ -94,6 +146,39 @@ function gen(){
     w.textContent='رقم الموبايل مش مصري صحيح، راجعه عشان يظهر زر الإرسال.';box.appendChild(w);
   }
 }
+
+var orders=[];
+try{orders=JSON.parse(localStorage.getItem('egyptSellerOrders')||'[]')}catch(e){orders=[]}
+function saveOrders(){try{localStorage.setItem('egyptSellerOrders',JSON.stringify(orders))}catch(e){}}
+function renderOrders(){
+  var ok=orders.filter(function(o){return o.result==='استلم'}).length;
+  var bad=orders.filter(function(o){return o.result==='رفض'}).length;
+  document.getElementById('stTotal').textContent=orders.length;
+  document.getElementById('stOk').textContent=ok;
+  document.getElementById('stBad').textContent=bad;
+  document.getElementById('stRate').textContent=(ok+bad)?Math.round(bad/(ok+bad)*100)+'%':'—';
+  var wrap=document.getElementById('ordersWrap');
+  if(!orders.length){wrap.innerHTML='<p class="hint">لسه مفيش طلبات متسجلة.</p>';return}
+  var html='<table><tr><th>العميل</th><th>المنتج</th><th>الإجمالي</th><th>التأكيد</th><th>النتيجة</th><th></th></tr>';
+  orders.forEach(function(o,i){
+    html+='<tr><td>'+esc(o.name)+'</td><td>'+esc(o.product)+'</td><td>'+esc(o.total)+'</td><td>'+esc(o.confirm)+'</td><td>'+esc(o.result)+'</td><td><button class="del" onclick="delOrder('+i+')" title="احذف">✕</button></td></tr>';
+  });
+  wrap.innerHTML=html+'</table>';
+}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function addOrder(){
+  var name=document.getElementById('oName').value.trim();
+  if(!name){alert('اكتب اسم العميل الأول');return}
+  orders.unshift({name:name,phone:document.getElementById('oPhone').value.trim(),
+    product:document.getElementById('oProduct').value.trim(),
+    total:document.getElementById('oTotal').value.trim(),
+    confirm:document.getElementById('oConfirm').value,
+    result:document.getElementById('oResult').value});
+  saveOrders();renderOrders();
+  ['oName','oPhone','oProduct','oTotal'].forEach(function(id){document.getElementById(id).value=''});
+}
+function delOrder(i){orders.splice(i,1);saveOrders();renderOrders()}
+renderOrders();
 </script>
 </body>
 </html>
