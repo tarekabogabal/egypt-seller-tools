@@ -84,7 +84,7 @@
 
   <section>
     <h2>متابعة الطلبات</h2>
-    <p class="hint">سجّل طلباتك هنا، وهتتحفظ على جهازك. نسبة الرفض بتتحسب لوحدها عشان تحطها في الحاسبة فوق.</p>
+    <p class="hint">دي أسهل من الإكسل: اكتب الطلب واضغط «ضيف الطلب»، وبعدين غيّر النتيجة من الجدول نفسه بضغطة واحدة. كل حاجة بتتحفظ على جهازك، ونسبة الرفض بتتحسب لوحدها.</p>
     <div class="stats">
       <div class="stat"><b id="stTotal">0</b><span>طلب</span></div>
       <div class="stat good"><b id="stOk">0</b><span>استلم</span></div>
@@ -161,10 +161,20 @@ function renderOrders(){
   if(!orders.length){wrap.innerHTML='<p class="hint">لسه مفيش طلبات متسجلة.</p>';return}
   var html='<table><tr><th>العميل</th><th>المنتج</th><th>الإجمالي</th><th>التأكيد</th><th>النتيجة</th><th></th></tr>';
   orders.forEach(function(o,i){
-    html+='<tr><td>'+esc(o.name)+'</td><td>'+esc(o.product)+'</td><td>'+esc(o.total)+'</td><td>'+esc(o.confirm)+'</td><td>'+esc(o.result)+'</td><td><button class="del" onclick="delOrder('+i+')" title="احذف">✕</button></td></tr>';
+    html+='<tr><td>'+esc(o.name)+'</td><td>'+esc(o.product)+'</td><td>'+esc(o.total)+'</td>'
+      +'<td>'+sel(i,'confirm',['لسه','مؤكد','ملغي'],o.confirm)+'</td>'
+      +'<td>'+sel(i,'result',['لسه','استلم','رفض','استبدال'],o.result)+'</td>'
+      +'<td><button class="del" onclick="delOrder('+i+')" title="احذف">✕</button></td></tr>';
   });
   wrap.innerHTML=html+'</table>';
 }
+
+function sel(i,field,options,current){
+  var h='<select onchange="setOrder('+i+',\''+field+'\',this.value)" style="padding:7px;border-radius:8px;font-size:14px;width:auto">';
+  options.forEach(function(o){h+='<option'+(o===current?' selected':'')+'>'+o+'</option>'});
+  return h+'</select>';
+}
+function setOrder(i,field,value){orders[i][field]=value;saveOrders();renderOrders()}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function addOrder(){
   var name=document.getElementById('oName').value.trim();
